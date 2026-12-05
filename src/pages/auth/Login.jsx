@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, LoaderCircle, BookOpen, Sparkles } from 'lucide-react';
+import { loginDestination } from '../../utils/routing';
 import Brand from '../../components/common/Brand';
 import { useAuth } from '../../context/AuthContext';
 import { apiMessage } from '../../services/api';
@@ -8,14 +9,16 @@ import { apiMessage } from '../../services/api';
 export default function Login() {
   const { login, status, sessionError } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const destination = loginDestination(location.state?.from);
   const [visible, setVisible] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
-  if (status === 'authenticated') return <Navigate to="/" replace />;
+  if (status === 'authenticated') return <Navigate to={destination} replace />;
   async function submit(event) {
     event.preventDefault(); setError(''); setPending(true);
     const fields = new FormData(event.currentTarget);
-    try { await login({ email: fields.get('email').trim(), password: fields.get('password'), remember: fields.get('remember') === 'on' }); navigate('/', { replace: true }); }
+    try { await login({ email: fields.get('email').trim(), password: fields.get('password'), remember: fields.get('remember') === 'on' }); navigate(destination, { replace: true }); }
     catch (err) { setError(apiMessage(err, 'POST /auth/login')); }
     finally { setPending(false); }
   }

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes, Navigate, Link } from 'react-router-dom';
+import { Route, Routes, Navigate, Link, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import AdminLayout from './layouts/AdminLayout';
@@ -17,8 +17,9 @@ function DashboardPage({ preview = false }) {
 
 function ProtectedRoute({ children }) {
   const { status } = useAuth();
+  const location = useLocation();
   if (status === 'checking') return <main className="session-loading" role="status">Checking your session…</main>;
-  return status === 'authenticated' ? children : <Navigate to="/login" replace />;
+  return status === 'authenticated' ? children : <Navigate to="/login" replace state={{ from: location.pathname + location.search + location.hash }} />;
 }
 export default function App() {
   return <ToastProvider><AuthProvider><Routes>
@@ -28,3 +29,4 @@ export default function App() {
     <Route path="*" element={<main className="not-found"><h1>Page not found</h1><p>This address does not exist.</p><Link className="button primary" to="/">Back to dashboard</Link></main>} />
   </Routes></AuthProvider></ToastProvider>;
 }
+
