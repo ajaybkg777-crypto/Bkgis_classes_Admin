@@ -11,3 +11,14 @@ test('API and media proxy precede SPA fallback on Vercel',async()=>{
  assert.equal(config.rewrites.at(-1).destination,'/index.html');
  assert.ok(config.headers.find(rule=>rule.source==='/api/:path*').headers.some(h=>h.key==='Cache-Control'&&h.value.includes('no-store')));
 });
+
+test('lockfile includes Linux and other native build package variants',async()=>{
+ const {packages}=JSON.parse(await readFile(new URL('../package-lock.json',import.meta.url),'utf8'));
+ for(const name of ['esbuild','rollup']){
+  assert.ok(packages['node_modules/'+name],name+' must be locked');
+  for(const dependency of Object.keys(packages['node_modules/'+name].optionalDependencies||{}))
+   assert.ok(packages['node_modules/'+dependency],dependency+' is missing from the lockfile');
+ }
+ assert.ok(packages['node_modules/@esbuild/linux-x64']);
+ assert.ok(packages['node_modules/@rollup/rollup-linux-x64-gnu']);
+});
