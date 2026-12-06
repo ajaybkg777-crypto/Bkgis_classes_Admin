@@ -1,6 +1,6 @@
 import axios from 'axios';
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '/api/v1',
+  baseURL: import.meta.env.PROD ? '/api/v1' : (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '/api/v1'),
   timeout: 10_000, withCredentials: true, headers: { Accept: 'application/json' },
 });
 // JWT belongs in a server-issued HttpOnly cookie, never in localStorage.
