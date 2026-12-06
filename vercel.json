@@ -6,11 +6,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://api.bkgclasses.in/api/:path*"
+      "destination": "https://bkgis-classes-backend.onrender.com/api/:path*"
     },
     {
       "source": "/media/:path*",
-      "destination": "https://api.bkgclasses.in/media/:path*"
+      "destination": "https://bkgis-classes-backend.onrender.com/media/:path*"
     },
     {
       "source": "/((?!assets/).*)",

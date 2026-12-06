@@ -100,3 +100,7 @@ The existing `scripts/smoke.cjs` is a local-development check; it is not a remot
 Current completion limit: configuration and code are prepared locally. GitHub repository access, Render service, Vercel projects, DNS, production secrets and actual live verification are still needed. No hosted deployment or billing action has been performed.
 
 Provider references: [Render Blueprint specification](https://render.com/docs/blueprint-spec), [Vercel external rewrites](https://vercel.com/docs/routing/rewrites).
+
+## Current API connection
+
+The checked-in Vercel proxy now targets `https://bkgis-classes-backend.onrender.com` for API and public media. The `api.bkgclasses.in` custom domain described above is optional until its DNS and TLS are ready. Keep the browser API base URL relative (`/api/v1`). Before expecting online services, verify the Render `/api/v1/ready` endpoint returns HTTP 200 and configure Atlas Network Access for this service.
