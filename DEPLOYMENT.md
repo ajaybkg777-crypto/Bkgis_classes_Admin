@@ -116,3 +116,7 @@ The organisation brand is BKG CLASSES across public pages, the admin portal, tra
 ## Eligible classes
 
 Talent Search supports Classes 1 through 12. Public registration choices use the saved exam settings; backend profile/schema validation, admin eligible-class choices, filters and class-wise exports support all twelve classes. Existing student registrations and payment amounts are preserved.
+
+### Cold-start experience
+
+The app renders public content immediately and starts a shared `/api/v1/ready` check on arrival. API calls wait for database readiness for up to 90 seconds; concurrent callers share the same check. A small connection status appears only when connecting takes more than two seconds. Cancellation removes that caller without cancelling other callers. A long outage remains truthful and offers Retry; it is never presented as a closed registration window. Readiness failures never send queued writes, and actual registration/payment requests are never automatically repeated.
