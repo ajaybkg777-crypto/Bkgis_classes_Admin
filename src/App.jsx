@@ -1,3 +1,4 @@
+import NavigationScroll from './components/NavigationScroll';
 import { lazy, Suspense } from 'react';
 import { Route, Routes, Navigate, Link, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -22,7 +23,7 @@ function ProtectedRoute({ children }) {
   return status === 'authenticated' ? children : <Navigate to="/login" replace state={{ from: location.pathname + location.search + location.hash }} />;
 }
 export default function App() {
-  return <ToastProvider><AuthProvider><Routes>
+  return <ToastProvider><AuthProvider><NavigationScroll/><Routes>
     <Route path="/login" element={<Login />} />
     <Route path="/" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}><Route index element={<DashboardPage />} /><Route path="courses" element={<Courses />} /><Route path="website/:section" element={<WebsiteEditor />} /><Route path="manage/:resource" element={<Records />} /><Route path="staff" element={<Staff />} /><Route path="activity" element={<Audit />} /><Route path="talent" element={<Suspense fallback={<p role="status">Loading talent exam management...</p>}><TalentManagement /></Suspense>} /></Route>
     <Route path="/preview" element={<AdminLayout preview />}><Route index element={<DashboardPage preview />} /></Route>
