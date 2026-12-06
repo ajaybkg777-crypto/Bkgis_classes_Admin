@@ -104,3 +104,7 @@ Provider references: [Render Blueprint specification](https://render.com/docs/bl
 ## Current API connection
 
 The checked-in Vercel proxy now targets `https://bkgis-classes-backend.onrender.com` for API and public media. The `api.bkgclasses.in` custom domain described above is optional until its DNS and TLS are ready. Keep the browser API base URL relative (`/api/v1`). Before expecting online services, verify the Render `/api/v1/ready` endpoint returns HTTP 200 and configure Atlas Network Access for this service.
+
+## Registration fee
+
+Talent Search settings store `feePaise` as integer paise, with a default of 100 (INR 1). Admin > Talent Search > Exam settings > Registration fee edits the fee for new registrations. Each registration stores its fee at submission; existing registrations/orders/payments/refunds and receipts retain that saved amount. The minimum fee is INR 1, maximum INR 100,000. Payment signatures, gateway amount checks, receipts and notification amounts use the registration snapshot, never a browser-provided fee.
