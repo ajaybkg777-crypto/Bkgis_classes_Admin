@@ -1,7 +1,8 @@
+import { installColdStartRecovery } from './coldStartRecovery';
 import axios from 'axios';
 export const api = axios.create({
   baseURL: import.meta.env.PROD ? '/api/v1' : (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '/api/v1'),
-  timeout: 10_000, withCredentials: true, headers: { Accept: 'application/json' },
+  timeout: 60_000, withCredentials: true, headers: { Accept: 'application/json' },
 });
 // JWT belongs in a server-issued HttpOnly cookie, never in localStorage.
 // Every private endpoint must enforce backend authorization.
@@ -23,3 +24,5 @@ export function apiMessage(error, endpoint) {
   if (status === 429) return 'Too many requests. Please wait a moment and try again.';
   return 'Unable to connect to the service. Check that the backend is running and try again.';
 }
+
+installColdStartRecovery(api);
