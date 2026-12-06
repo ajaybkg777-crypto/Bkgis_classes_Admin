@@ -3,7 +3,7 @@ import { api } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { rupeesToPaise } from '../../utils/fees';
 import ContentField from '../../components/ContentField';
-const labels={title:'Examination title',schoolName:'School name / receipt branding',introduction:'Introduction',objectives:'Objectives',eligibility:'Eligibility criteria',pattern:'Examination pattern',instructions:'Instructions',contactPhone:'Contact phone',contactEmail:'Contact email',contactAddress:'Contact address',examinationCentre:'Public examination centre / address'};
+const labels={title:'Examination title',schoolName:'Organisation name / receipt branding',introduction:'Introduction',objectives:'Objectives',eligibility:'Eligibility criteria',pattern:'Examination pattern',instructions:'Instructions',contactPhone:'Contact phone',contactEmail:'Contact email',contactAddress:'Contact address',examinationCentre:'Public examination centre / address'};
 const dateFields={registrationOpensAt:'Registration opens',registrationClosesAt:'Registration closes',examDate:'Examination date',reportingTime:'Reporting time'};
 export default function ExamSettings({notice,error}){
   const{user}=useAuth(),[form,setForm]=useState(null),[version,setVersion]=useState(0),[config,setConfig]=useState(null),[busy,setBusy]=useState(false),[feeRupees,setFeeRupees]=useState('');
