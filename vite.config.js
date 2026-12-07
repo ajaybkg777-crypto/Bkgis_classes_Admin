@@ -1,2 +1,8 @@
 import { defineConfig } from 'vite';
-export default defineConfig({ esbuild: { jsx: 'automatic' }, server: { proxy: { '/api': 'http://127.0.0.1:5000', '/media': 'http://127.0.0.1:5000' } }, preview: { proxy: { '/api': 'http://127.0.0.1:5000', '/media': 'http://127.0.0.1:5000' } } });
+import { clientBuildWarning,clientVendorChunk } from './tooling/clientBuild.js';
+const proxy={'/api':'http://127.0.0.1:5000','/media':'http://127.0.0.1:5000'};
+export default defineConfig({
+  esbuild:{jsx:'automatic'},
+  server:{proxy},preview:{proxy},
+  build:{rollupOptions:{onwarn:clientBuildWarning,output:{manualChunks:clientVendorChunk}}},
+});
