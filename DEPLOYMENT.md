@@ -120,3 +120,9 @@ Talent Search supports Classes 1 through 12. Public registration choices use the
 ### Cold-start experience
 
 The app renders public content immediately and starts a shared `/api/v1/ready` check on arrival. API calls wait for database readiness for up to 90 seconds; concurrent callers share the same check. A small connection status appears only when connecting takes more than two seconds. Cancellation removes that caller without cancelling other callers. A long outage remains truthful and offers Retry; it is never presented as a closed registration window. Readiness failures never send queued writes, and actual registration/payment requests are never automatically repeated.
+
+### Contact and responsive release
+
+All public contact numbers use 9203171375; WhatsApp uses https://wa.me/919203171375. Live CMS settings are updated separately from frontend defaults. Student/parent phone records are preserved. Public registration, review, login, test checkout cancellation, receipts and admit-card downloads were checked at 320, 390, 768, 1024, 1440 and 1920 pixels with synthetic data, plus the production CSP. Small phone date fields, review/Edit buttons and submission actions fit inside their containers.
+
+See SECURITY_REVIEW.md for security changes and required credential rotation.
