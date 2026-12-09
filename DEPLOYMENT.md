@@ -148,3 +148,10 @@ The public page shows To be announced for unpublished exam details. Confirmation
 ### Eligible classes: 4 to 12
 
 New Talent Search registrations and admin eligibility settings accept Classes 4 through 12. Public class badges, selection lists, defaults and copy use this range. Saved exam settings and CMS text are updated through the authenticated admin API. Historical Class 1, 2 and 3 registrations retain their actual class, authentication, payment and admit-card records. Admin can edit those records while retaining their historical class. Reports include historical classes when those records are present; an empty class-wise report lists only the nine currently eligible classes.
+
+
+### Class 11/12 examination subject
+
+New Class 11 and 12 registrations require an Exam subject selection: Biology or Mathematics. The public form uses the same native select UI as Gender, retains the choice between Classes 11 and 12, clears it when switching to a lower class, shows it in review and preserves it in the two-hour session draft. Backend validation independently rejects missing/invalid senior-class subjects and clears stale subjects for junior classes.
+
+The subject is saved in profile.subject. Admin registration and offline-exam tables expose it, provide exact subject filters and allow it to be corrected through the existing versioned/audited profile editor. Student exports append Exam Subject in column AE, preserving all existing financial/date columns. Receipts and offline printable/admit-card documents include the subject when present. Existing records are not assigned a guessed subject; missing historical senior subjects are marked Subject not provided in admin and can be entered after contacting the student. Existing payment and credential flows remain usable.
