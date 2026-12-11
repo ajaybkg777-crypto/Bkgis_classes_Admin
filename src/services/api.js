@@ -22,7 +22,12 @@ export function apiMessage(error, endpoint) {
   if (status === 404 || status === 501) return endpoint + ' is not implemented on the backend yet.';
   if (status === 401) return 'Your email or password is incorrect, or your session has expired.';
   if (status === 403) return 'You do not have permission to perform this action.';
-  if (status === 429) return 'Too many requests. Please wait a moment and try again.';
+  if (status === 429) {
+    const raw=error.response?.headers?.['retry-after'];
+    const seconds=/^\d+$/.test(String(raw||''))?Number(raw):0;
+    const wait=seconds>0&&seconds<=86400?' Try again in '+Math.max(1,Math.ceil(seconds/60))+' minute(s).':' Please wait before trying again.';
+    return (error.response?.data?.error?.code==='LOGIN_RATE_LIMITED'?'Too many sign-in attempts.':'Too many requests.')+wait;
+  }
   return 'Unable to connect to the service. Check that the backend is running and try again.';
 }
 
