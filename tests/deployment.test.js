@@ -5,7 +5,7 @@ test('API and media proxy precede SPA fallback on Vercel',async()=>{
  const config=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
  assert.equal(config.outputDirectory,'dist');
  assert.deepEqual(config.rewrites[0],{source:'/api/v1/auth/:operation',destination:'/api/auth-relay?operation=:operation'});
- assert.deepEqual(config.rewrites.slice(1,3),[
+ assert.deepEqual(config.rewrites.slice(2,4),[
   {source:'/api/:path*',destination:'https://veteran-darkgoldenrod-bison-02.hostingersite.com/api/:path*'},
   {source:'/media/:path*',destination:'https://veteran-darkgoldenrod-bison-02.hostingersite.com/media/:path*'}
  ]);

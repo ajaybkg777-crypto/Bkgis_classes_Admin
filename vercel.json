@@ -9,6 +9,10 @@
       "destination": "/api/auth-relay?operation=:operation"
     },
     {
+      "source": "/api/v1/admin/:adminPath*",
+      "destination": "/api/admin-relay?adminPath=:adminPath*"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://veteran-darkgoldenrod-bison-02.hostingersite.com/api/:path*"
     },
