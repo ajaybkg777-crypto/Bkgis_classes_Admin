@@ -6,11 +6,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://bkgis-classes-backend.onrender.com/api/:path*"
+      "destination": "https://veteran-darkgoldenrod-bison-02.hostingersite.com/api/:path*"
     },
     {
       "source": "/media/:path*",
-      "destination": "https://bkgis-classes-backend.onrender.com/media/:path*"
+      "destination": "https://veteran-darkgoldenrod-bison-02.hostingersite.com/media/:path*"
     },
     {
       "source": "/((?!assets/).*)",
@@ -35,7 +35,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://bkgis-classes-backend.onrender.com; frame-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://veteran-darkgoldenrod-bison-02.hostingersite.com; frame-src 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Permissions-Policy",
