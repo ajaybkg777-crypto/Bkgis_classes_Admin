@@ -15,7 +15,4 @@
 
 #main-content,[id].panel{scroll-margin-top:100px}
 
-.backend-connection-status{position:fixed;bottom:16px;left:16px;z-index:1200;display:flex;gap:12px;align-items:center;width:min(460px,calc(100% - 32px));box-sizing:border-box;padding:14px 16px;border:1px solid #cbd9e9;border-radius:12px;background:#f5f9ff;color:#173b63;box-shadow:0 6px 24px #173b631a;font:13px/1.5 system-ui,sans-serif}
-.backend-connection-status>span{font-size:26px}.backend-connection-status div{flex:1}.backend-connection-status p{margin:4px 0 0;font-size:12px}.backend-connection-status button{cursor:pointer;border:1px solid #a4bad3;border-radius:6px;background:white;color:#173b63;padding:9px;font:inherit}.backend-connection-status button:focus-visible{outline:3px solid #699ed8;outline-offset:2px}
 
-.backend-connection-status .connection-indicator{width:12px;height:12px;flex-shrink:0;background:#699ed8;border-radius:50%}
