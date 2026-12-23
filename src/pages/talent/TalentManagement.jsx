@@ -28,7 +28,7 @@ export default function TalentManagement(){
   const table=['registrations','payments'].includes(view);
   async function load(){setLoading(true);setError('');try{if(view==='dashboard')setOverview((await api.get(base+'/dashboard')).data.data);if(table){const{data}=await api.get(base+'/'+view,{params:{...applied,page}});setRows(data.data.items);setTotal(data.data.total);}if(view==='duplicates')setDuplicates((await api.get(base+'/duplicates')).data.data.items);}catch(e){setError(message(e));}finally{setLoading(false);}}
   useEffect(()=>{load();},[view,page,applied]);
-  useEffect(()=>{if(view!=='dashboard')return;const timer=setInterval(load,30000);return()=>clearInterval(timer);},[view]);
+  useEffect(()=>{if(view!=='dashboard')return;const timer=setInterval(load,30000);const refresh=()=>load();window.addEventListener('focus',refresh);window.addEventListener('schools:changed',refresh);return()=>{clearInterval(timer);window.removeEventListener('focus',refresh);window.removeEventListener('schools:changed',refresh);};},[view]);
   async function open(id,{refresh=false}={}){
     if(!detailOpen)detailTrigger.current=document.activeElement;
     const request=++detailRequest.current;detailAbort.current?.abort();const controller=new AbortController();detailAbort.current=controller;detailId.current=id;

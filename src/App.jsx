@@ -1,3 +1,4 @@
+import Schools from './pages/Schools';
 import NavigationScroll from './components/NavigationScroll';
 import { lazy, Suspense } from 'react';
 import { Route, Routes, Navigate, Link, useLocation } from 'react-router-dom';
@@ -25,7 +26,7 @@ function ProtectedRoute({ children }) {
 export default function App() {
   return <ToastProvider><AuthProvider><NavigationScroll/><Routes>
     <Route path="/login" element={<Login />} />
-    <Route path="/" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}><Route index element={<DashboardPage />} /><Route path="courses" element={<Courses />} /><Route path="website/:section" element={<WebsiteEditor />} /><Route path="manage/:resource" element={<Records />} /><Route path="staff" element={<Staff />} /><Route path="activity" element={<Audit />} /><Route path="talent" element={<Suspense fallback={<p role="status">Loading talent exam management...</p>}><TalentManagement /></Suspense>} /></Route>
+    <Route path="/" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}><Route index element={<DashboardPage />} /><Route path="schools" element={<Schools />} /><Route path="courses" element={<Courses />} /><Route path="website/:section" element={<WebsiteEditor />} /><Route path="manage/:resource" element={<Records />} /><Route path="staff" element={<Staff />} /><Route path="activity" element={<Audit />} /><Route path="talent" element={<Suspense fallback={<p role="status">Loading talent exam management...</p>}><TalentManagement /></Suspense>} /></Route>
     <Route path="/preview" element={<AdminLayout preview />}><Route index element={<DashboardPage preview />} /></Route>
     <Route path="*" element={<main className="not-found"><h1>Page not found</h1><p>This address does not exist.</p><Link className="button primary" to="/">Back to dashboard</Link></main>} />
   </Routes></AuthProvider></ToastProvider>;

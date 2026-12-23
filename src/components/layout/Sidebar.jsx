@@ -4,7 +4,7 @@ import { LayoutDashboard, Users, BookOpen, CalendarDays, GraduationCap, Clipboar
 import Brand from '../common/Brand';
 import { useAuth } from '../../context/AuthContext';
 const groups = [
-  ['BKG Talent Search Exam Management', [['Talent Search Exam', Trophy]]],
+  ['BKG Talent Search Exam Management', [['Talent Search Exam', Trophy],['School Management',GraduationCap]]],
   ['Academic management', [['Students', Users], ['Courses', BookOpen], ['Batches', CalendarDays], ['Teachers', GraduationCap], ['Admissions', ClipboardList]]],
   ['Examination', [['Entrance Exams', ClipboardList], ['Exam Registrations', UserCheck], ['Exam Attempts & Marks', MonitorCheck]]],
   ['Finance', [['Payments', Wallet]]],
@@ -12,7 +12,7 @@ const groups = [
   ['Communication', [['Announcements & Notifications', Bell], ['Website Enquiries', MessageSquare]]],
   ['System', [['Admin Users', Users], ['Activity Logs', History]]],
 ];
-const targets = { 'Talent Search Exam':'/talent', Students: '/manage/students', Courses: '/courses', Batches: '/manage/batches', Teachers: '/manage/teachers', Admissions: '/manage/admissions', 'Entrance Exams':'/manage/exams', 'Exam Registrations':'/manage/registrations', 'Exam Attempts & Marks':'/manage/attempts', Payments:'/manage/payments', Homepage:'/website/Homepage', Testimonials:'/website/Homepage?find=testimonials', 'About Us':'/website/AboutUs', Faculty:'/website/Faculty', 'Results & Toppers':'/website/Results', 'Contact Details':'/website/ContactUs', 'Navigation & Logo':'/website/Navbar', 'Footer & Social Links':'/website/Footer',Gallery:'/website/Gallery', 'Enquiry Form':'/website/Enquiry', 'Announcements & Notifications':'/manage/notifications', 'Website Enquiries':'/manage/enquiries', 'Admin Users':'/staff', 'Activity Logs':'/activity' };
+const targets = { 'School Management':'/schools', 'Talent Search Exam':'/talent', Students: '/manage/students', Courses: '/courses', Batches: '/manage/batches', Teachers: '/manage/teachers', Admissions: '/manage/admissions', 'Entrance Exams':'/manage/exams', 'Exam Registrations':'/manage/registrations', 'Exam Attempts & Marks':'/manage/attempts', Payments:'/manage/payments', Homepage:'/website/Homepage', Testimonials:'/website/Homepage?find=testimonials', 'About Us':'/website/AboutUs', Faculty:'/website/Faculty', 'Results & Toppers':'/website/Results', 'Contact Details':'/website/ContactUs', 'Navigation & Logo':'/website/Navbar', 'Footer & Social Links':'/website/Footer',Gallery:'/website/Gallery', 'Enquiry Form':'/website/Enquiry', 'Announcements & Notifications':'/manage/notifications', 'Website Enquiries':'/manage/enquiries', 'Admin Users':'/staff', 'Activity Logs':'/activity' };
 export default function Sidebar({ open, onClose, preview }) {
   const { user } = useAuth();
   const canManageCourses = !preview && ['super_admin', 'admin'].includes(user?.role);
